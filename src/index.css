@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", sans-serif;
+  --font-display: "Poppins", sans-serif;
+  --font-bengali: "Noto Sans Bengali", sans-serif;
+
+  --color-primary: #1A6FB5;
+  --color-light-blue: #D6EAF8;
+  --color-gold: #D4A017;
+  --color-light-gold: #FDF3D0;
+  --color-dark-text: #1A1A2E;
+  --color-footer-bg: #0D3B6E;
+}
+
+/* Base modifications */
+body {
+  font-family: var(--font-sans);
+  color: var(--color-dark-text);
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Custom CSS Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+}
+
+.marquee-content {
+  display: inline-flex;
+  animation: marquee 25s linear infinite;
+  white-space: nowrap;
+}
+
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+
+/* 3D Card Flip Styling */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Scroll padding to avoid sticky navbar overlap */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
